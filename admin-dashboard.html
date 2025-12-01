@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body onload="checkAdmin()">
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <h2>Dashboard Admin</h2>
+    <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+
+
+
+    <!-- SECTION STOK BIBIT -->
+    <div class="section">
+        <h3>🐖 Stok Babi</h3>
+        <input type="text" id="bibit-name" placeholder="Jenis Bibit">
+        <input type="number" id="bibit-stock" placeholder="Jumlah Ekor">
+        <button onclick="addBibit()">Tambah Bibit</button>
+
+        <table id="tableBibit">
+            <thead>
+                <tr>
+                    <th>Jenis Bibit</th>
+                    <th>Jumlah</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+<script src="crud.js"></script>
+
+</body>
+</html>

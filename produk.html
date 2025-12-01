@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk | Babi Farm Lingga</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(to right, #ffe0e9, #ffe8f4);
+            font-family: 'Poppins', sans-serif;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            color: #b40657;
+            margin-top: 130px;
+        }
+
+        .product-card {
+            border: 2px solid #ffcade;
+            background: #fff6fa;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0px 6px 14px rgba(255, 105, 180, 0.3);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(255, 105, 180, 0.4);
+        }
+
+        .navbar-custom {
+            background: #ff5ea6;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-custom fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-white">🐖 Babi Farm Lingga</a>
+            <a href="index.html" class="btn btn-light">Kembali</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <h1 class="text-center fw-bold">Daftar Produk</h1>
+        <p class="text-center mb-4">Produk diambil langsung dari database localStorage (crud.js)</p>
+
+        <div class="row g-4" id="productContainer">
+            <!-- Data akan muncul otomatis dari JS -->
+        </div>
+    </div>
+
+
+    <script>
+        function tampilkanProduk() {
+            let data = JSON.parse(localStorage.getItem("stokBibit")) || [];
+            let container = document.getElementById("productContainer");
+
+            if(data.length === 0) {
+                container.innerHTML = `
+                    <p class="text-center text-muted mt-5">Belum ada produk yang ditambahkan.</p>
+                `;
+                return;
+            }
+
+            let html = "";
+
+            data.forEach(p => {
+                html += `
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <h4 class="fw-bold text-danger">${p.nama}</h4>
+                            <p class="mb-1">Jumlah: <strong>${p.stok}</strong> ekor</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        document.addEventListener("DOMContentLoaded", tampilkanProduk);
+    </script>
+
+</body>
+</html>
